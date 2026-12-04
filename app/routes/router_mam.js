@@ -73,6 +73,11 @@ module.exports = function(app) {
     });
   });
 
+  app.get('/uploads/*', function(req, res) {
+    var request = require('request');
+    request(config.data_domain + '/wp-content/uploads/' + req.params[0]).pipe(res);
+  });
+
   app.get('/:page/page/:paging',        pagesRoutes.get);
   app.get('/:page/:subpage/:subsubpage', pagesRoutes.get);
   app.get('/:page/:subpage',            pagesRoutes.get);
