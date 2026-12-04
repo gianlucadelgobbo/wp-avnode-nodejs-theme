@@ -2,7 +2,7 @@ if result['attachments'].length
   h3=global.__("Downloads")
   .docsLarge
     each attach in result['attachments']
-      - var attachTitle = attach.title || attach.post_title || attach.name || (attach.file ? attach.file.split('/').pop() : '')
+      - var attachTitle = attach.file ? decodeURIComponent(attach.file.split('/').pop()) : (attach.title || '')
       .media
         .media-left
           a(href=attach.file, download=attachTitle, title=attachTitle)
