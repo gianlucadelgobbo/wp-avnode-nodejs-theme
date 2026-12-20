@@ -18,6 +18,7 @@ block content
           .col-md-8
             .post-content!= item.content
       .mt-4.mb-5
+        - var isTicket = /dice\.fm|feverup\.com|eventbrite\.|ticketmaster\.|vivaticket\.|ticketone\.|ticketlandia\.|mailchimp\.com/i.test(item.link)
         a.btn.btn-primary.btn-lg(href=item.link, target='_blank', rel='noopener noreferrer')
-          | #{global.__('Visit website')}
+          | #{global.__(isTicket ? 'Buy Tickets' : 'Visit website')}
           i.icon-right.ml-2
