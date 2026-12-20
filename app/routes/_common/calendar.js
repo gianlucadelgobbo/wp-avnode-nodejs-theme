@@ -31,7 +31,7 @@ exports.getDett = function(req, res) {
   helpers.setSessions(req, function() {
     var slug = req.params.calendar;
     var page_data = fnz.setPageData(req, {});
-    var url = config.data_domain + '/wp-json/wp/v2/editions/' + config.prefix + '/' + slug;
+    var url = config.data_domain + '/' + req.session.sessions.current_lang + '/wp-json/wp/v2/editions/' + config.prefix + '/' + slug;
     request({ url: url, json: true, timeout: 8000 }, function(err, response, body) {
       if (!body || !body.post_title) {
         return res.status(404).render(config.prefix + '/404', { page_data: page_data, sessions: req.session.sessions, itemtype: 'WebPage' });
@@ -62,7 +62,7 @@ exports.getDett = function(req, res) {
 exports.get = function(req, res) {
   helpers.setSessions(req, function() {
     var page_data = fnz.setPageData(req, {});
-    var url = config.data_domain + '/wp-json/wp/v2/calendar/' + config.prefix;
+    var url = config.data_domain + '/' + req.session.sessions.current_lang + '/wp-json/wp/v2/calendar/' + config.prefix;
     request({ url: url, json: true, timeout: 8000 }, function(err, response, body) {
       var items = (Array.isArray(body) ? body : []).map(function(item) {
         return {
