@@ -19,6 +19,10 @@ function groupHomeEvents(items) {
   return { today: today, upcoming: upcoming };
 }
 
+function fullSizeUrl(url) {
+  return url ? url.replace(/-\d+x\d+(\.[a-z]+)$/i, '$1') : '';
+}
+
 function mapCalendar(body) {
   return (Array.isArray(body) ? body : []).map(function(i) {
     return {
@@ -30,7 +34,7 @@ function mapCalendar(body) {
       enddate:     parseInt(i.enddate) || 0,
       data_evento: i.data_evento || '',
       location:    i.location || '',
-      image:       i.image || ''
+      image:       fullSizeUrl(i.image)
     };
   });
 }

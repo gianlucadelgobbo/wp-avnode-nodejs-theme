@@ -2,6 +2,10 @@ var request = require('request');
 var helpers = require('../../helpers/helpers');
 var fnz = require('../../helpers/functions');
 
+function fullSizeUrl(url) {
+  return url ? url.replace(/-\d+x\d+(\.[a-z]+)$/i, '$1') : '';
+}
+
 function groupEvents(items) {
   var now = Math.floor(Date.now() / 1000);
   var d = new Date();
@@ -74,7 +78,7 @@ exports.get = function(req, res) {
           enddate:    parseInt(item.enddate) || 0,
           data_evento: item.data_evento || '',
           location:   item.location || '',
-          image:      item.image || ''
+          image:      fullSizeUrl(item.image)
         };
       });
       var groups = groupEvents(items);
