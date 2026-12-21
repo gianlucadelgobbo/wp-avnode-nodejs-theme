@@ -15,4 +15,4 @@ block content
           if w.is_public
             li.list-inline-item
               a(href=w.url target='_blank' rel='noopener')=w.label
-    a.btn.btn-outline-secondary.mt-3(href='/' + basepage + '/' + event.slug + '/artists') ← #{global.__('Artists')}
+    a.btn.btn-outline-secondary.mt-3(href=lang_preurl + '/editions/' + event.slug + '/artists') ← #{global.__('Artists')}

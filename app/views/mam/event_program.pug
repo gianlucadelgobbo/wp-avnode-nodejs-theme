@@ -7,7 +7,7 @@ block content
       ul.nav.nav-tabs.mb-4
         each item in event.advanced.menu
           li.nav-item
-            a.nav-link(href='/' + basepage + '/' + event.slug + '/' + item.slug)=item.name
+            a.nav-link(href=lang_preurl + '/editions/' + event.slug + '/' + item.slug)=item.name
 
     if event.advanced && event.advanced.programmebydayvenue && event.advanced.programmebydayvenue.length
       each dayData in event.advanced.programmebydayvenue
@@ -20,11 +20,11 @@ block content
               .col-md-6.mb-3
                 .card
                   if perf.imageFormats && perf.imageFormats.small
-                    a(href='/' + basepage + '/' + event.slug + '/program/' + perf.slug)
+                    a(href=lang_preurl + '/editions/' + event.slug + '/program/' + perf.slug)
                       img.card-img-top(src=perf.imageFormats.small alt=perf.title)
                   .card-body
                     h6.card-title
-                      a(href='/' + basepage + '/' + event.slug + '/program/' + perf.slug)=perf.title
+                      a(href=lang_preurl + '/editions/' + event.slug + '/program/' + perf.slug)=perf.title
                     if perf.humanDuration
                       small.text-muted=perf.humanDuration
                     if perf.users && perf.users.length
@@ -37,11 +37,11 @@ block content
           .col-md-4.mb-3
             .card
               if perf.imageFormats && perf.imageFormats.small
-                a(href='/' + basepage + '/' + event.slug + '/program/' + perf.slug)
+                a(href=lang_preurl + '/editions/' + event.slug + '/program/' + perf.slug)
                   img.card-img-top(src=perf.imageFormats.small alt=perf.title)
               .card-body
                 h6.card-title
-                  a(href='/' + basepage + '/' + event.slug + '/program/' + perf.slug)=perf.title
+                  a(href=lang_preurl + '/editions/' + event.slug + '/program/' + perf.slug)=perf.title
                 if perf.type && perf.type.name
                   small.text-muted=perf.type.name
     else if event.fullSchedule && event.fullSchedule.length
