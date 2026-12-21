@@ -47,6 +47,4 @@ add_action('save_post', function($post_id) {
 }, 99);
 
 // 3. Descrizione nativa WP
-add_filter('content_save_pre', function($value) {
-    return wp_unslash(wp_kses_post($value));
-});
+add_filter('content_save_pre', 'wp_unslash', 1);

@@ -1,4 +1,4 @@
-- var basepath = req_params.page ? "" : (config.prefix=="shockart" ? "/exhibitions/" : "/editions/")+req_params.edition
+- var basepath = req_params.page ? "" : lang_preurl+(config.prefix=="shockart" ? "/exhibitions/" : "/editions/")+req_params.edition
 
 .pt-4
   if body.galleries && body.galleries.length
