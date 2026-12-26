@@ -127,7 +127,21 @@ Aggiornare i campi `call.calls[]` per ogni call:
 - Deadline nel testo (`terms`): aggiornare la struttura `<s>vecchia data</s> <b>nuova data</b>`
 - Accommodation nel testo (`terms`): barrare con `<s>...</s>` i paragrafi sull'alloggio (LPM 2027 non ha accommodation)
 
-### 8. Rigenera cache e meta
+### 8. Menu di navigazione
+
+Aggiungere la nuova edizione in cima ai dropdown **Gallery**, **Videos** ed **Editions** nel file:
+
+| Sito | File |
+|------|------|
+| lpm | `app/views/lpm/includes/menu-main.pug` |
+| visualsoundacademy | `app/views/visualsoundacademy/includes/menu-main.pug` |
+
+Aggiungere una riga `a.dropdown-item` per ogni sezione, in cima alla lista, con il pattern:
+```pug
+a.dropdown-item(href=lang_preurl+'/editions/{SLUG_NEW}/gallery/') {LABEL}
+```
+
+### 10. Rigenera cache e meta
 
 ```
 https://{FRONTEND_DOMAIN}/meta/?generate=1
@@ -138,7 +152,7 @@ https://{FRONTEND_DOMAIN}/{secondary_lang}/?createcache=1   ← solo se il sito 
 La lingua secondaria è quella NON default (`default_lang` in config).
 LPM: `default_lang=en`, `langs=[en,it]` → secondaria è `/it/`.
 
-### 9. Deploy
+### 11. Deploy
 
 ```bash
 bash deploy.sh
@@ -157,6 +171,7 @@ bash deploy.sh
 - [ ] MongoDB: `organizationsettings`, `schedule`, `users`, `web`, `social`, `email`, `partners` copiati e date aggiornate
 - [ ] MongoDB: `partnerships` aggiornato per tutti i partner user
 - [ ] MongoDB: `call` aggiornato _(solo LPM)_
+- [ ] Menu: `2027-rome` aggiunto in Gallery, Videos, Editions (`menu-main.pug`)
 - [ ] Meta + home cache rigenerati
 - [ ] Deploy
 
