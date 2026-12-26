@@ -7,7 +7,7 @@
     "local_domain": "http://liveperformersmeeting.local",
     "data_domain": "https://flyer.dev.flyer.it",
     "prefix": "lpm",
-    "home_page_id": 15810,
+    "home_page_id": 92741,
     "site_tax": "liveperformersmeeting-net",
     "site_tax_id": 460,
     "locales": [
@@ -17,15 +17,16 @@
     "default_lang": "en",
     "current_lang": "en",
     "router": "router_lpm",
-    "last_edition": "2026-rome",
-    "last_edition_status": "programming",
+    "last_edition": "2027-rome",
+    "last_edition_status": "call",
     "siae_on_off": "off",
-    "current_edition": "2026-rome",
+    "current_edition": "2027-rome",
     "PAYPAL_CLIENT_ID_SANDBOX": "",
     "PAYPAL_CLIENT_SECRET_SANDBOX": "",
     "PAYPAL_CLIENT_ID": "",
     "PAYPAL_CLIENT_SECRET": "",
     "editions": [
+      "2027-rome",
       "2026-rome",
       "2025-morocco",
       "2024-morocco",
@@ -89,8 +90,8 @@
         "it": "Audio Visual Performing Artists Meeting"
       },
       "description": {
-        "en": "LPM Live Performers Meeting October 22 - 25, international meeting of audio visual performing artists",
-        "it": "LPM Live Performers Meeting 22 - 25 Ottobre, international meeting of audio visual performing artists"
+        "en": "LPM Live Performers Meeting April 8 - 11, international meeting of audio visual performing artists",
+        "it": "LPM Live Performers Meeting 8 - 11 Aprile, international meeting of audio visual performing artists"
       },
       "keywords": "LPM,International Meeting,live video performers, visual artists,vj,vjs,mapping,video mapping,vj torna,av performances",
       "favicon": "/lpm/images/favicon.ico",
@@ -101,7 +102,7 @@
       "icon144": "/lpm/images/apple-touch-icon-144x144.png",
       "icon152": "/lpm/images/apple-touch-icon-152x152.png",
       "icon180": "/lpm/images/apple-touch-icon-180x180.png",
-      "image_src": "/files/2026/05/LPM_2026.jpg",
+      "image_src": "/files/2026/12/LPM-2027-Call.jpg",
       "fb_admin": "100002214976086",
       "fb_appId": "687959921226620",
       "google_analytics": "G-Q7XM8NY7VZ",

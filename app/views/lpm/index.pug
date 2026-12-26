@@ -1,29 +1,14 @@
 extends layout
 block home
   .text-center.mt-2.mb-2.d-block.d-sm-none
-    a.btn.btn-primary.embed-responsive-item(href=lang_preurl+"/editions/2026-rome/call-to-participate/", title="LPM 2026 Rome | CALL TO PARTICIPATE")
+    a.btn.btn-primary.embed-responsive-item(href=lang_preurl+"/editions/2027-rome/call-to-participate/", title="LPM 2027 Rome | CALL TO PARTICIPATE")
       !=">>> CALL TO PARTICIPATE <<<"
-  if carousel && carousel.length
-    #mycarousel.carousel.slide(data-ride='carousel', data-interval='4000')
-      //ol.carousel-indicators
-        each item, i in carousel
-          li(data-target='#mycarousel', data-slide-to=i, class=i===0?'active':'')
-      .carousel-inner
-        each item, i in carousel
-          .carousel-item(class=i===0?'active':'')
-            if item.link
-              a(href=(item.link.startsWith('http') ? item.link : lang_preurl+item.link), title=item.alt)
-                if item.src_v
-                  img.w-100.d-none.d-sm-block(src=item.src, alt=item.alt)
-                  img.w-100.d-sm-none(src=item.src_v, alt=item.alt)
-                else
-                  img.d-block.w-100(src=item.src, alt=item.alt)
-            else
-              if item.src_v
-                img.w-100.d-none.d-sm-block(src=item.src, alt=item.alt)
-                img.w-100.d-sm-none(src=item.src_v, alt=item.alt)
-              else
-                img.d-block.w-100(src=item.src, alt=item.alt)
+  #mycarousel.carousel.slide(data-ride='carousel', data-interval='4000')
+    .carousel-inner
+      .carousel-item.active
+        a(href=lang_preurl+"/editions/2027-rome/call-to-participate/", title="LPM 2027 Rome | CALL TO PARTICIPATE")
+          video.w-100.d-none.d-sm-block(src='https://liveperformersmeeting.net/files/2026/12/LPM-2027-Call-h.mp4', autoplay=true, muted=true, loop=true, playsinline=true)
+          video.w-100.d-sm-none(src='https://liveperformersmeeting.net/files/2026/12/LPM-2027-Call-v.mp4', autoplay=true, muted=true, loop=true, playsinline=true)
 
 block content
   section.home.mt-3(itemscope, itemtype='http://schema.org/ItemList')

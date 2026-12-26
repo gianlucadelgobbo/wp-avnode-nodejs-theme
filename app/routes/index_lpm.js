@@ -13,14 +13,14 @@ function getCarousel(cb, retry) {
     var vMap = {};
     list.forEach(function(m) {
       var fname = m.source_url.split('/').pop();
-      var vMatch = fname.match(/^(.*)-v(\.(jpe?g|png|webp))$/i);
+      var vMatch = fname.match(/^(.*)-v(\.(jpe?g|png|webp|mp4))$/i);
       if (vMatch) vMap[vMatch[1] + vMatch[2]] = m.source_url;
     });
     var carousel = list.filter(function(m) {
-      return !/-v\.(jpe?g|png|webp)$/i.test(m.source_url.split('/').pop());
+      return !/-v\.(jpe?g|png|webp|mp4)$/i.test(m.source_url.split('/').pop());
     }).map(function(m) {
       var fname  = m.source_url.split('/').pop();
-      var hMatch = fname.match(/^(.*)-h(\.(jpe?g|png|webp))$/i);
+      var hMatch = fname.match(/^(.*)-h(\.(jpe?g|png|webp|mp4))$/i);
       var base   = hMatch ? (hMatch[1] + hMatch[2]) : null;
       return {
         src:   m.source_url,
