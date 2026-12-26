@@ -2230,10 +2230,11 @@
     "current_lang": "it",
     "home_page_id": 2,
     "router": "router_visualsoundacademy",
-    "last_edition": "2026-academy",
-    "last_edition_status": "archived",
-    "current_edition": "2026-academy",
+    "last_edition": "2027-winter",
+    "last_edition_status": "current",
+    "current_edition": "2027-winter",
     "editions": [
+      "2027-winter",
       "2026-academy",
       "2025-academy"
     ],
