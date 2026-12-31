@@ -404,7 +404,7 @@ exports.getLab = function getLab(req,callback) {
 
 exports.getEdition = function getEdition(req,callback) {
   let endpoint = config.data_domain+'/'+req.session.sessions.current_lang+'/wp-json/wp/v2/editions/'+config.prefix+'/'+req.params.edition+'/';
-  if (req.params.performance)   endpoint+="program/";
+  if (req.params.performance)   endpoint+=(req.params.performanceSection||'program')+'/';
   if (req.params.artist)        endpoint+="artists/";
   if (req.params.subedition)    endpoint+=req.params.subedition+'/';
   if (req.params.subsubedition) endpoint+=req.params.subsubedition+'/';

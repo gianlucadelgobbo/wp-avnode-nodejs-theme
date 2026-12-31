@@ -1,3 +1,59 @@
 extends layout
 block content
-  include ../_partials/edition_artist
+  - var perfSection = req_params.edition === 'mam-collection' ? 'artworks' : 'program'
+  article#container(itemprop='performer', itemscope, itemtype='http://schema.org/Person')
+    header
+      h1.entry-title.d-none
+    .row.artist-dett
+      .col-sm-9
+        .row
+          .col-sm-3
+            img.img-fluid(class=result.avnode.performer.imageFormats.large.substring(result.avnode.performer.imageFormats.large.lastIndexOf(".")+1), itemprop='image', alt=result.avnode.performer.stagename, src=result.avnode.performer.imageFormats.large)
+          .col-sm-9
+            h1.mt-3.mt-xl-0.entry-title(itemprop='name')!=result.avnode.performer.stagename
+            .rientro
+              p!=result.avnode.performer.addressesFormatted
+              .d-none
+                each address in result.avnode.performer.addresses
+                  span(itemprop='workLocation', itemscope='', itemtype='http://schema.org/Place')
+                    span(itemprop='address', itemscope='', itemtype='http://schema.org/PostalAddress')
+                      b(itemprop='addressCountry')=address.country
+                      !=", "
+                      span(itemprop='addressLocality')=address.locality
+              .mb-3(itemprop='description')!=result.avnode.performer.aboutFull ? result.avnode.performer.aboutFull : result.avnode.performer.about
+              if result.avnode.performer.web && result.avnode.performer.web.length && result.avnode.performer.web[0].url
+                p
+                  strong LINKS
+                ul.squared10
+                  each web in result.avnode.performer.web
+                    li
+                      a(itemprop='url', target='_blank', href=web.url)=web.url
+              if result.avnode.performer.social && result.avnode.performer.social.length && result.avnode.performer.social[0].url
+                p
+                  strong SOCIAL
+                ul.squared10
+                  each social in result.avnode.performer.social
+                    li
+                      a(itemprop='url', target='_blank', href=social.url)=social.url
+      .col-sm-3(itemprop='owns', itemscope='', itemtype='http://schema.org/ItemList')
+        if result.avnode.advanced && result.avnode.advanced.programmebydayvenue && result.avnode.advanced.programmebydayvenue.length
+          - var allWorks = []
+          each day in result.avnode.advanced.programmebydayvenue
+            each venueroom in day.rooms
+              each item in venueroom.performances
+                if item.performance && item.performance.users && item.performance.users.map(function(u){return u._id}).indexOf(result.avnode.performer._id) !== -1
+                  - allWorks.push(item.performance)
+          if allWorks.length
+            h2.mt-3.mt-xl-0.grid-title(itemprop='name')= perfSection === 'artworks' ? 'Artworks' : global.__('Program')
+            ul.lists(itemscope itemtype="http://schema.org/ItemList")
+              each work, i in allWorks
+                li.rientro(style='margin-bottom: 10px;', itemprop='itemListElement', itemscope='', itemtype='http://schema.org/ListItem')
+                  meta(itemprop='position', content=i)
+                  div(itemprop='item', itemscope='', itemtype='http://schema.org/CreativeWork')
+                    a(itemprop='url', href=lang_preurl+'/editions/'+req_params.edition+'/'+perfSection+'/detail/'+work.slug+'/', title=work.title)
+                      img.img-fluid(itemprop='image', src=work.imageFormats.small, alt=work.title)
+                    p
+                    h3(itemprop='name')
+                      a(href=lang_preurl+'/editions/'+req_params.edition+'/'+perfSection+'/detail/'+work.slug+'/', title=work.title)!=work.title
+                    if work.type && work.type.name
+                      p.type=work.type.name

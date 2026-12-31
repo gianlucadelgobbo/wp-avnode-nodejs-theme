@@ -34,7 +34,7 @@ module.exports = function(app) {
   app.get('/editions/:edition',                                        editionsRoutes.get);
   app.get('/editions/:edition/artists/:artist',                        editionsRoutes.get);
   app.get('/editions/:edition/:subedition',                            editionsRoutes.get);
-  app.get('/editions/:edition/program/detail/:performance',            editionsRoutes.get);
+  app.get('/editions/:edition/:performanceSection/detail/:performance', editionsRoutes.get);
   app.get('/editions/:edition/:subedition/:subsubedition',             editionsRoutes.get);
   app.get('/editions/:edition/:subedition/:subsubedition/:artist',     editionsRoutes.get);
 
@@ -44,7 +44,7 @@ module.exports = function(app) {
   app.get('/en/editions/:edition',                                     editionsRoutes.get);
   app.get('/en/editions/:edition/artists/:artist',                     editionsRoutes.get);
   app.get('/en/editions/:edition/:subedition',                         editionsRoutes.get);
-  app.get('/en/editions/:edition/program/detail/:performance',         editionsRoutes.get);
+  app.get('/en/editions/:edition/:performanceSection/detail/:performance', editionsRoutes.get);
   app.get('/en/editions/:edition/:subedition/:subsubedition',          editionsRoutes.get);
   app.get('/en/editions/:edition/:subedition/:subsubedition/:artist',  editionsRoutes.get);
   app.get('/en/:page/page/:paging',         pagesRoutes.get);

@@ -1,0 +1,43 @@
+// MAM
+$mam-background:       #151515 !default;
+$mam-surface:          #141414 !default;
+$mam-border:           #2A2A2A !default;
+$mam-text:             #F5F5F5 !default;
+$mam-text-secondary:   #A3A3A3 !default;
+
+// HYPERMEDIA – annual theme
+$hypermedia-primary:   #FFFFFF !default;
+
+// BOOTSTRAP PRIMARY
+$primary:              #FFFFFF !default;
+
+$border-radius:           0 !default;
+$border-radius-lg:        0 !default;
+$border-radius-sm:        0 !default;
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1600px
+);
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1570px
+);
+.embed-responsive-9by16::before{padding-top:177.78%}
+@import "../_common/fontello";
+@import "../_common/fontello-animation";
+@import "../../../node_modules/lightgallery/scss/lightgallery-bundle";
+@import "../_common/cookielawinfo";
+@import "../../../node_modules/bootstrap/scss/bootstrap";
+//
+@import "../_common/swiper";
+@import "../_common/style";
+@import "./css/style.mam";
+@import "./css/style.mam.mam-collection";
