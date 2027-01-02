@@ -12,7 +12,7 @@ ul.pl-0
               li(class=child.post_status == 'publish' ? undefined : "disabled")
                 a(href=child.post_status == 'publish' ? lang_preurl+child.permalink : "#", title=child.post_title)=child.post_title
 
-  if sessions.current_edition !== 'mam-collection'
+  if sessions.current_edition !== 'collection'
     li.btn-group(class=page_data.url === lang_preurl+"tickets" ? "active" : undefined)
       a.btn.btn-primary.btn-lg.ml-3.tickets(title=global.__('BUY'), href="https://feverup.com/m/769409" target="_blank")
         span!=global.__('BUY')

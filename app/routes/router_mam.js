@@ -31,6 +31,9 @@ module.exports = function(app) {
   app.get('/calendar/',            calendarRoutes.get);
   app.get('/calendar/:calendar',   calendarRoutes.getDett);
 
+  app.get('/collection/', function(req, res) { res.redirect(301, '/editions/collection/'); });
+  app.get('/en/collection/', function(req, res) { res.redirect(301, '/en/editions/collection/'); });
+
   app.get('/editions/:edition',                                        editionsRoutes.get);
   app.get('/editions/:edition/artists/:artist',                        editionsRoutes.get);
   app.get('/editions/:edition/:subedition',                            editionsRoutes.get);

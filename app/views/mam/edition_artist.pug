@@ -1,6 +1,6 @@
 extends layout
 block content
-  - var perfSection = req_params.edition === 'mam-collection' ? 'artworks' : 'program'
+  - var perfSection = req_params.edition === 'collection' ? 'artworks' : 'program'
   article#container(itemprop='performer', itemscope, itemtype='http://schema.org/Person')
     header
       h1.entry-title.d-none
