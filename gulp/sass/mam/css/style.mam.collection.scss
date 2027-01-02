@@ -78,6 +78,9 @@ nav .btn-group .btn span {
 nav .btn-group .dropdown-toggle {
   transform: skewX(-20deg);
 }
+nav .btn-group.active {
+  opacity: 0.8;
+}
 
 // =============================================
 // HYPERMEDIA EDITION LANDING PAGE
